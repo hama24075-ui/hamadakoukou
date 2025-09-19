@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浜田高校オープンスクール参加者募集中！！</title>
+    <!-- Google Fonts for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- 基本設定 --- */
+        :root {
+            --primary-color: #0d47a1; /* 知性を感じさせる深い青 */
+            --secondary-color: #00acc1; /* 爽やかなターコイズ */
+            --accent-color: #ffab00; /* 行動を促すオレンジ */
+            --bg-color: #f4f8fb;
+            --text-color: #333;
+        }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin: 0;
+            background-color: var(--bg-color);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- ヘッダー --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 20px 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem); /* 画面サイズに応じて調整 */
+            color: #fff;
+            font-weight: 900;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* --- メインビジュアル (Heroセクション) --- */
+        .hero {
+            background-image: url('https://placehold.co/1200x600/0d47a1/ffffff?text=%E6%B5%9C%E7%94%B0%E9%AB%98%E6%A0%A1%E3%81%AE%E7%94%9F%E5%BE%92%E3%81%9F%E3%81%A1%E3%81%AE%E5%86%99%E7%9C%9F');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 51, 102, 0.6);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .hero-date {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--primary-color);
+            padding: 15px 30px;
+            border-radius: 12px;
+            display: inline-block;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-weight: 700;
+        }
+
+        /* --- 申し込みボタン --- */
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 20px 60px;
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 40px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            border: none;
+            cursor: pointer;
+        }
+        .cta-button:hover, .cta-button:focus {
+            background-color: #ffc400;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+            animation: none;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- セクション共通スタイル --- */
+        .section {
+            padding: 80px 0;
+        }
+        .section:nth-child(even) {
+            background-color: #fff;
+        }
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 6vw, 2.8rem);
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            border-radius: 3px;
+        }
+
+        /* --- カード型コンテンツ --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 25px;
+        }
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        .highlight {
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        /* --- 募集要項テーブル --- */
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+        .details-table th, .details-table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .details-table th {
+            background-color: var(--bg-color);
+            font-weight: 700;
+            width: 30%;
+        }
+        .details-table tr:last-child th,
+        .details-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* --- フッター --- */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>浜田高校オープンスクール<br>参加者募集中！！</h1>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>未来の扉を、浜高で開こう。</h2>
+                <p style="font-size: 1.2em;">浜田高校の「今」を体感できる特別な一日へ、ようこそ！</p>
+                <div class="hero-date">
+                    2025年 10月25日 (土) 9:00 START
+                </div>
+                <br>
+                <a href="#application" class="cta-button">今すぐ申し込む</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">オープンスクールで体験できること</h2>
+                <div class="content-grid">
+                    <div class="card">
+                        <img src="https://placehold.co/400x220/00acc1/ffffff?text=%E6%8E%88%E6%A5%AD%E4%BD%93%E9%A8%93" alt="授業体験のイメージ">
+                        <div class="card-content">
+                            <h3>高校の授業をリアル体験！</h3>
+                            <p>中学校とは一味違う、<span class="highlight">高校ならではの専門的で深い学び</span>を体験しよう！先輩たちが優しくサポートしてくれるから安心です。</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://placehold.co/400x220/ffab00/ffffff?text=%E9%83%A8%E6%B4%BB%E5%8B%95%E8%A6%8B%E5%AD%A6" alt="部活動見学のイメージ">
+                        <div class="card-content">
+                            <h3>熱気あふれる部活動見学</h3>
+                            <p>文武両道がモットーの浜高。<span class="highlight">全力で打ち込む先輩たちの姿</span>は最高にカッコイイ！気になる部活を自由に見学して、高校生活をイメージしよう。</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://placehold.co/400x220/0d47a1/ffffff?text=%E5%9C%A8%E6%A0%A1%E7%94%9F%E3%81%A8%E4%BA%A4%E6%B5%81" alt="在校生との交流のイメージ">
+                        <div class="card-content">
+                            <h3>在校生と本音でトーク！</h3>
+                            <p>勉強、校則、スマホのことまで…<span class="highlight">気になることを先輩に直接質問できる</span>チャンス！リアルな浜高ライフを聞いてみよう。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="container">
+                <h2 class="section-title">浜田高校の魅力</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center;">
+                    <div>
+                        <h3>伝統と革新、そして未来へ</h3>
+                        <p>130年以上の歴史を持つ浜田高校は、「質実剛健」「不撓不屈」の校訓のもと、社会のリーダーを育成してきました。伝統を重んじながらも、自ら課題を見つけ解決する探究学習「HIRAKU」など、未来を見据えた新しい教育に挑戦しています。</p>
+                        <p>学習はもちろん、部活動や学校行事にも全力で取り組むのが浜高スタイル。仲間と共に目標に向かって努力した経験は、一生の宝物になります。</p>
+                    </div>
+                    <div>
+                        <img src="https://placehold.co/500x350/ffffff/333333?text=%E6%A0%A1%E8%88%8E%E3%82%84%E5%AD%A6%E7%BF%92%E9%A2%A8%E6%99%AF" alt="浜田高校の校舎" style="border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="application">
+             <div class="container">
+                <h2 class="section-title">募集要項 & お申し込み</h2>
+                <table class="details-table">
+                    <tr>
+                        <th>開催日時</th>
+                        <td>2025年 10月25日 (土) 9:00 〜 12:30 (受付開始 8:30)</td>
+                    </tr>
+                    <tr>
+                        <th>場所</th>
+                        <td>島根県立浜田高等学校 (体育館にて受付)</td>
+                    </tr>
+                    <tr>
+                        <th>対象</th>
+                        <td>中学3年生 および その保護者</td>
+                    </tr>
+                    <tr>
+                        <th>内容</th>
+                        <td>全体説明会、体験授業、部活動見学、在校生との交流会、施設見学など</td>
+                    </tr>
+                    <tr>
+                        <th>持ち物</th>
+                        <td>上履き、筆記用具、飲み物</td>
+                    </tr>
+                    <tr>
+                        <th>申込締切</th>
+                        <td><strong>2025年 10月17日 (金) 17:00まで</strong></td>
+                    </tr>
+                </table>
+                <div style="text-align:center; margin-top: 60px;">
+                     <p style="font-size:1.2em; font-weight:bold;">Webからの参加お申し込みはこちら</p>
+                     <a href="#" class="cta-button">申し込みフォームへ</a>
+                     <p style="margin-top:20px; color: #555;">※上のボタンから申し込みフォームに進んでください。</p>
+                 </div>
+             </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>島根県立浜田高等学校</p>
+            <p>&copy; 2025 Hamada High School. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
